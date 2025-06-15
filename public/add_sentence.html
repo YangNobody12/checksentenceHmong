@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Add New Hmong Sentence</title>
+    <meta name="description" content="เครื่องมือสำหรับเพิ่ม ตรวจสอบ และยืนยันประโยคภาษาม้ง (ม้ง) พร้อมคำแปลภาษาไทย ช่วยให้เรียนรู้และจัดการภาษาไทยได้อย่างง่ายดาย">
+    <meta name="keywords" content="ภาษาม้ง, ภาษาไทย, Hmong, Hmong language, Hmong translation, เรียนรู้ภาษาม้ง, ประโยคภาษาม้ง, ตรวจสอบภาษา, verification tool">
+    <link rel="canonical" href="http://localhost:3000/check_sentences.html"> <meta property="og:title" content="เครื่องมือตรวจสอบประโยคภาษาม้ง (Hmong)">
+    <meta property="og:description" content="เพิ่ม ตรวจสอบ และยืนยันประโยคภาษาม้ง (ม้ง) พร้อมคำแปลภาษาไทย">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="http://localhost:3000/check_sentences.html"> <meta property="og:image" content="http://localhost:3000/images/hmong-tool-screenshot.png"> <meta property="og:site_name" content="Hmong Language Tool">
+
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:site" content="@YourTwitterHandle"> <meta name="twitter:title" content="เครื่องมือตรวจสอบประโยคภาษาม้ง (Hmong)">
+    <meta name="twitter:description" content="เพิ่ม ตรวจสอบ และยืนยันประโยคภาษาม้ง (ม้ง) พร้อมคำแปลภาษาไทย">
+    <meta name="twitter:image" content="http://localhost:3000/images/hmong-tool-screenshot.png"> <link rel="icon" href="/images/favicon.ico" type="image/x-icon">
+   
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-color: #2c3e50;
+            --secondary-color: #3498db;
+            --accent-color: #2ecc71;
+            --danger-color: #e74c3c;
+            --light-bg: #f4f7f6;
+            --card-bg: #ffffff;
+            --border-color: #e0e0e0;
+            --text-color: #333;
+            --light-text-color: #666;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: var(--light-bg);
+            color: var(--text-color);
+            display: flex;
+            justify-content: center;
+            min-height: 100vh;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 700px;
+            margin: 40px 20px;
+            background-color: var(--card-bg);
+            border-radius: 12px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+            padding: 30px;
+            box-sizing: border-box;
+        }
+
+        h1 {
+            text-align: center;
+            color: var(--primary-color);
+            margin-bottom: 30px;
+            font-weight: 600;
+            font-size: 2.2em;
+        }
+
+        form {
+            background-color: var(--light-bg);
+            padding: 25px;
+            border-radius: 8px;
+            margin-bottom: 30px;
+            border: 1px solid var(--border-color);
+        }
+
+        form div {
+            margin-bottom: 15px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: var(--light-text-color);
+        }
+
+        textarea {
+            width: calc(100% - 20px);
+            padding: 12px;
+            border: 1px solid var(--border-color);
+            border-radius: 6px;
+            font-size: 1em;
+            resize: vertical;
+            min-height: 60px;
+            font-family: 'Inter', sans-serif;
+            color: var(--text-color);
+        }
+
+        textarea:focus {
+            outline: none;
+            border-color: var(--secondary-color);
+            box-shadow: 0 0 0 3px rgba(52, 152, 219, 0.2);
+        }
+
+        button {
+            padding: 10px 20px;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 1em;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            margin-right: 10px;
+            min-width: 90px;
+        }
+
+        button.primary {
+            background-color: var(--secondary-color);
+            color: white;
+        }
+
+        button.primary:hover {
+            background-color: #2980b9;
+            transform: translateY(-2px);
+        }
+
+        .message {
+            margin-top: 20px;
+            padding: 15px;
+            border-radius: 8px;
+            font-weight: 600;
+            text-align: center;
+        }
+
+        .message.success {
+            background-color: rgba(46, 204, 113, 0.15);
+            color: var(--accent-color);
+            border: 1px solid var(--accent-color);
+        }
+
+        .message.error {
+            background-color: rgba(231, 76, 60, 0.15);
+            color: var(--danger-color);
+            border: 1px solid var(--danger-color);
+        }
+
+        nav {
+            text-align: center;
+            margin-top: 30px;
+            padding-top: 20px;
+            border-top: 1px solid var(--border-color);
+        }
+
+        nav a {
+            text-decoration: none;
+            color: var(--secondary-color);
+            font-weight: 600;
+            padding: 10px 20px;
+            border: 1px solid var(--secondary-color);
+            border-radius: 6px;
+            transition: all 0.3s ease;
+        }
+
+        nav a:hover {
+            background-color: var(--secondary-color);
+            color: white;
+            box-shadow: 0 4px 10px rgba(52, 152, 219, 0.2);
+        }
+
+        @media (max-width: 600px) {
+            .container {
+                margin: 20px 10px;
+                padding: 20px;
+            }
+
+            h1 {
+                font-size: 1.8em;
+            }
+
+            button {
+                width: 100%;
+                margin-right: 0;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>เพิ่มประโยคภาษาม้ง</h1>
+        
+        <form id="addForm">
+            <div>
+                <label for="newHmong">ประโยคภาษาม้ง:</label>
+                <textarea id="newHmong" rows="3" required placeholder="Enter Hmong sentence..."></textarea>
+            </div>
+            <div>
+                <label for="newThai">แปลภาษาไทย:</label>
+                <textarea id="newThai" rows="3" required placeholder="Enter Thai translation..."></textarea>
+            </div>
+            <button type="submit" class="primary">เพิ่ม</button>
+        </form>
+
+        <div id="messageArea" class="message" style="display: none;"></div>
+
+        <nav>
+            <a href="index.html">หน้าเช็คประโยคภาษาม้ง</a>
+        </nav>
+    </div>
+
+    <script>
+        // --- Mock API for demonstration purposes (same as before) ---
+        let sentences = [
+            { id: 1, hmong: "Kuv hlub koj.", thai: "ฉันรักคุณ", verified: true },
+            { id: 2, hmong: "Koj nyob li cas?", thai: "คุณสบายดีไหม?", verified: false },
+            { id: 3, hmong: "Peb mus kev.", thai: "พวกเราไปเดินเล่น", verified: true },
+            { id: 4, hmong: "Noj mov lawm os.", thai: "กินข้าวแล้วครับ/ค่ะ", verified: false }
+        ];
+        let nextId = sentences.length > 0 ? Math.max(...sentences.map(s => s.id)) + 1 : 1;
+
+        async function apiFetch(url, options) {
+            await new Promise(resolve => setTimeout(resolve, 300)); // Simulate network delay
+            
+            if (url === '/api/sentences' && options.method === 'POST') {
+                const newSentence = JSON.parse(options.body);
+                const sentence = { id: nextId++, hmong: newSentence.hmong, thai: newSentence.thai, verified: false };
+                sentences.push(sentence);
+                return { ok: true, json: () => Promise.resolve(sentence) };
+            }
+            return { ok: false, status: 404, statusText: 'Not Found' };
+        }
+        // --- End Mock API ---
+
+        const messageArea = document.getElementById('messageArea');
+
+        function showMessage(type, text) {
+            messageArea.className = `message ${type}`;
+            messageArea.textContent = text;
+            messageArea.style.display = 'block';
+            setTimeout(() => {
+                messageArea.style.display = 'none';
+            }, 3000); // Hide message after 3 seconds
+        }
+
+        document.getElementById('addForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            
+            const newHmong = document.getElementById('newHmong').value.trim();
+            const newThai = document.getElementById('newThai').value.trim();
+
+            if (!newHmong || !newThai) {
+                showMessage('error', 'Please fill in both Hmong and Thai sentences.');
+                return;
+            }
+            
+            const response = await apiFetch('/api/sentences', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                },
+                body: JSON.stringify({
+                    hmong: newHmong,
+                    thai: newThai
+                }),
+            });
+            
+            if (response.ok) {
+                document.getElementById('newHmong').value = '';
+                document.getElementById('newThai').value = '';
+                showMessage('success', 'Sentence added successfully!');
+            } else {
+                showMessage('error', 'Failed to add sentence. Please try again.');
+            }
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>เครื่องมือตรวจสอบประโยคภาษาม้ง (Hmong) | Hmong Language Verification Tool</title>
+    <meta name="description" content="เครื่องมือสำหรับเพิ่ม ตรวจสอบ และยืนยันประโยคภาษาม้ง (ม้ง) พร้อมคำแปลภาษาไทย ช่วยให้เรียนรู้และจัดการภาษาไทยได้อย่างง่ายดาย">
+    <meta name="keywords" content="ภาษาม้ง, ภาษาไทย, Hmong, Hmong language, Hmong translation, เรียนรู้ภาษาม้ง, ประโยคภาษาม้ง, ตรวจสอบภาษา, verification tool">
+    <link rel="canonical" href="http://localhost:3000/check_sentences.html"> <meta property="og:title" content="เครื่องมือตรวจสอบประโยคภาษาม้ง (Hmong)">
+    <meta property="og:description" content="เพิ่ม ตรวจสอบ และยืนยันประโยคภาษาม้ง (ม้ง) พร้อมคำแปลภาษาไทย">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="http://localhost:3000/check_sentences.html"> <meta property="og:image" content="http://localhost:3000/images/hmong-tool-screenshot.png"> <meta property="og:site_name" content="Hmong Language Tool">
+
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:site" content="@YourTwitterHandle"> <meta name="twitter:title" content="เครื่องมือตรวจสอบประโยคภาษาม้ง (Hmong)">
+    <meta name="twitter:description" content="เพิ่ม ตรวจสอบ และยืนยันประโยคภาษาม้ง (ม้ง) พร้อมคำแปลภาษาไทย">
+    <meta name="twitter:image" content="http://localhost:3000/images/hmong-tool-screenshot.png"> <link rel="icon" href="/images/favicon.ico" type="image/x-icon">
+   
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-color: #2c3e50;
+            --secondary-color: #3498db;
+            --accent-color: #2ecc71;
+            --danger-color: #e74c3c;
+            --light-bg: #f4f7f6;
+            --card-bg: #ffffff;
+            --border-color: #e0e0e0;
+            --text-color: #333;
+            --light-text-color: #666;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: var(--light-bg);
+            color: var(--text-color);
+            display: flex;
+            justify-content: center;
+            min-height: 100vh;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 900px;
+            margin: 40px 20px;
+            background-color: var(--card-bg);
+            border-radius: 12px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+            padding: 30px;
+            box-sizing: border-box;
+        }
+
+        h1 {
+            text-align: center;
+            color: var(--primary-color);
+            margin-bottom: 30px;
+            font-weight: 600;
+            font-size: 2.2em;
+        }
+
+        h2 {
+            color: var(--primary-color);
+            margin-top: 30px;
+            margin-bottom: 20px;
+            font-weight: 600;
+            font-size: 1.6em;
+            border-bottom: 2px solid var(--border-color);
+            padding-bottom: 10px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: var(--light-text-color);
+        }
+
+        textarea {
+            width: calc(100% - 20px);
+            padding: 12px;
+            border: 1px solid var(--border-color);
+            border-radius: 6px;
+            font-size: 1em;
+            resize: vertical;
+            min-height: 60px;
+            font-family: 'Inter', sans-serif;
+            color: var(--text-color);
+        }
+
+        textarea:focus {
+            outline: none;
+            border-color: var(--secondary-color);
+            box-shadow: 0 0 0 3px rgba(52, 152, 219, 0.2);
+        }
+
+        button {
+            padding: 10px 20px;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 1em;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            margin-right: 10px;
+            min-width: 90px;
+        }
+
+        button:last-child {
+            margin-right: 0;
+        }
+
+        button.primary {
+            background-color: var(--secondary-color);
+            color: white;
+        }
+
+        button.primary:hover {
+            background-color: #2980b9;
+            transform: translateY(-2px);
+        }
+
+        button.success {
+            background-color: var(--accent-color);
+            color: white;
+        }
+
+        button.success:hover {
+            background-color: #27ae60;
+            transform: translateY(-2px);
+        }
+
+        button.danger {
+            background-color: var(--danger-color);
+            color: white;
+        }
+
+        button.danger:hover {
+            background-color: #c0392b;
+            transform: translateY(-2px);
+        }
+
+        button.default {
+            background-color: #ecf0f1;
+            color: var(--primary-color);
+            border: 1px solid #bdc3c7;
+        }
+
+        button.default:hover {
+            background-color: #e0e6e7;
+            transform: translateY(-2px);
+        }
+
+        .button-group {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            margin-top: 15px;
+            /* Added margin for button group */
+        }
+
+        .sentence-card {
+            border: 1px solid var(--border-color);
+            padding: 20px;
+            border-radius: 8px;
+            background-color: var(--card-bg);
+            margin-bottom: 20px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+            transition: transform 0.2s ease-in-out;
+        }
+
+        .sentence-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .sentence-card p {
+            margin: 8px 0;
+            line-height: 1.6;
+        }
+
+        .sentence-card strong {
+            color: var(--primary-color);
+            font-weight: 600;
+        }
+
+        .verified {
+            border-left: 6px solid var(--accent-color);
+        }
+
+        .unverified {
+            border-left: 6px solid var(--danger-color);
+        }
+
+        .status {
+            font-weight: 600;
+            padding: 4px 8px;
+            border-radius: 4px;
+            display: inline-block;
+            margin-top: 10px;
+        }
+
+        .status.verified-text {
+            background-color: rgba(46, 204, 113, 0.1);
+            color: var(--accent-color);
+        }
+
+        .status.unverified-text {
+            background-color: rgba(231, 76, 60, 0.1);
+            color: var(--danger-color);
+        }
+
+        .edit-form {
+            display: none;
+            margin-top: 20px;
+            padding-top: 20px;
+            border-top: 1px dashed var(--border-color);
+        }
+
+        .edit-form textarea {
+            margin-bottom: 15px;
+        }
+
+        nav {
+            text-align: center;
+            margin-bottom: 30px;
+            padding-bottom: 20px;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        nav a {
+            text-decoration: none;
+            color: var(--secondary-color);
+            font-weight: 600;
+            padding: 10px 20px;
+            border: 1px solid var(--secondary-color);
+            border-radius: 6px;
+            transition: all 0.3s ease;
+        }
+
+        nav a:hover {
+            background-color: var(--secondary-color);
+            color: white;
+            box-shadow: 0 4px 10px rgba(52, 152, 219, 0.2);
+        }
+
+        @media (max-width: 600px) {
+            .container {
+                margin: 20px 10px;
+                padding: 20px;
+            }
+
+            h1 {
+                font-size: 1.8em;
+            }
+
+            h2 {
+                font-size: 1.4em;
+            }
+
+            button {
+                width: 100%;
+                margin-right: 0;
+                margin-bottom: 10px;
+            }
+
+            .button-group {
+                flex-direction: column;
+                gap: 10px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <h1>รายการประโยค และ ตรวจสอบประโยคภาษาม้ง</h1>
+
+        <nav>
+            <a href="add_sentence.html">เพิ่มประโยค</a>
+        </nav>
+
+        <h2>หน้าเช็คประโยคภาษาม้ง</h2>
+        <div id="sentenceList"></div>
+    </div>
+
+    <script>
+        // --- Mock API for demonstration purposes (full functionality) ---
+        let sentences = [];
+
+        async function apiFetch(url, options) {
+            await new Promise(resolve => setTimeout(resolve, 300)); // Simulate network delay
+
+            if (url === '/api/sentences' && (!options || options.method === 'GET')) {
+                // Filter sentences to return only unverified ones
+                return { ok: true, json: () => Promise.resolve(sentences.filter(s => !s.verified)) };
+            } 
+        }
+        // --- End Mock API ---
+
+
+        // Fetch all sentences and display them
+        // In check_sentences.html
+        async function fetchSentences() {
+            // Replace apiFetch with actual fetch
+            const response = await fetch('/api/sentences');
+            if (response.ok) {
+                const allSentences = await response.json();
+                // Filter on the client-side to only display unverified
+                const unverifiedSentences = allSentences.filter(s => !s.verified);
+                displaySentences(unverifiedSentences);
+            } else {
+                console.error('Failed to fetch sentences:', response.statusText);
+                document.getElementById('sentenceList').innerHTML = '<p style="text-align: center; color: var(--danger-color);">Error loading sentences. Please try again.</p>';
+            }
+        }
+
+        // Display sentences in the list
+        function displaySentences(sentencesToDisplay) { // Renamed parameter for clarity
+            const sentenceList = document.getElementById('sentenceList');
+            sentenceList.innerHTML = '';
+
+            if (sentencesToDisplay.length === 0) {
+                sentenceList.innerHTML = '<p style="text-align: center; color: var(--light-text-color); margin-top: 30px;">Great job! All sentences have been verified. <a href="add_sentence.html">Add more!</a></p>';
+                return;
+            }
+
+            sentencesToDisplay.forEach(sentence => {
+                const card = document.createElement('div');
+                // No need for 'verified' class here as only unverified are displayed
+                card.className = `sentence-card unverified`;
+                card.innerHTML = `
+                    <p><strong>ภาษาม้ง:</strong> ${sentence.hmong}</p>
+                    <p><strong>ภาษาไทย:</strong> ${sentence.thai}</p>
+                    <p><strong>สถานะ:</strong> <span class="status unverified-text">ยังไม่ได้ยื่นยัน</span></p>
+                    <div class="button-group">
+                        <button onclick="toggleEditForm(${sentence.id})" class="default">แก้ไข</button>
+                        <button onclick="verifySentence(${sentence.id})" class="success">ยื่นยัน</button>
+                       
+                    </div>
+                    
+                    <div id="editForm-${sentence.id}" class="edit-form">
+                        <label for="editHmong-${sentence.id}">Edit Hmong Sentence:</label>
+                        <textarea id="editHmong-${sentence.id}" rows="2">${sentence.hmong}</textarea>
+                        <label for="editThai-${sentence.id}">Edit Thai Translation:</label>
+                        <textarea id="editThai-${sentence.id}" rows="2">${sentence.thai}</textarea>
+                        <div class="button-group">
+                            <button onclick="updateSentence(${sentence.id})" class="primary">Save</button>
+                            <button onclick="toggleEditForm(${sentence.id})" class="default">Cancel</button>
+                        </div>
+                    </div>
+                `;
+                sentenceList.appendChild(card);
+            });
+        }
+
+        // Toggle edit form visibility
+        function toggleEditForm(id) {
+            const form = document.getElementById(`editForm-${id}`);
+            form.style.display = form.style.display === 'none' || form.style.display === '' ? 'block' : 'none';
+        }
+
+        // Update a sentence
+        async function updateSentence(id) {
+            const hmong = document.getElementById(`editHmong-${id}`).value.trim();
+            const thai = document.getElementById(`editThai-${id}`).value.trim();
+
+            if (!hmong || !thai) {
+                alert('Please fill in both Hmong and Thai sentences.');
+                return;
+            }
+
+            const response = await fetch(`/api/sentences/${id}`, {
+                method: 'PUT',
+                headers: {
+                    'Content-Type': 'application/json',
+                },
+                body: JSON.stringify({
+                    hmong,
+                    thai
+                }),
+            });
+
+            if (response.ok) {
+                toggleEditForm(id);
+                fetchSentences(); // Refresh the list after update
+            } else {
+                alert('Failed to update sentence. Please try again.');
+            }
+        }
+
+        // Verify a sentence
+        async function verifySentence(id) {
+            if (!confirm('Are you sure you want to verify this sentence?')) {
+                return;
+            }
+            const response = await fetch(`/api/sentences/${id}/verify`, { 
+                method: 'PATCH' 
+                
+            }); // Replace apiFetch with actual fetch
+            if (response.ok) {
+                fetchSentences(); // Refresh the list after verification
+            } else {
+                alert('Failed to verify sentence. Please try again.');
+            }
+        }
+
+        // Delete a sentence
+        async function deleteSentence(id) {
+            if (confirm('Are you sure you want to delete this sentence?')) {
+                const response = await fetch(`/api/sentences/${id}`, {
+                    method: 'DELETE'
+                });
+
+                if (response.ok) {
+                    fetchSentences(); // Refresh the list after deletion
+                } else {
+                    alert('Failed to delete sentence. Please try again.');
+                }
+            }
+        }
+
+        // Initialize the page
+        fetchSentences();
+    </script>
+</body>
+
+</html>
