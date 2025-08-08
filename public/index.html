@@ -5,18 +5,25 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>เครื่องมือตรวจสอบประโยคภาษาม้ง (Hmong) | Hmong Language Verification Tool</title>
-    <meta name="description" content="เครื่องมือสำหรับเพิ่ม ตรวจสอบ และยืนยันประโยคภาษาม้ง (ม้ง) พร้อมคำแปลภาษาไทย ช่วยให้เรียนรู้และจัดการภาษาไทยได้อย่างง่ายดาย">
-    <meta name="keywords" content="ภาษาม้ง, ภาษาไทย, Hmong, Hmong language, Hmong translation, เรียนรู้ภาษาม้ง, ประโยคภาษาม้ง, ตรวจสอบภาษา, verification tool">
-    <link rel="canonical" href="http://localhost:3000/check_sentences.html"> <meta property="og:title" content="เครื่องมือตรวจสอบประโยคภาษาม้ง (Hmong)">
+    <meta name="description"
+        content="เครื่องมือสำหรับเพิ่ม ตรวจสอบ และยืนยันประโยคภาษาม้ง (ม้ง) พร้อมคำแปลภาษาไทย ช่วยให้เรียนรู้และจัดการภาษาไทยได้อย่างง่ายดาย">
+    <meta name="keywords"
+        content="ภาษาม้ง, ภาษาไทย, Hmong, Hmong language, Hmong translation, เรียนรู้ภาษาม้ง, ประโยคภาษาม้ง, ตรวจสอบภาษา, verification tool">
+    <link rel="canonical" href="http://localhost:3000/check_sentences.html">
+    <meta property="og:title" content="เครื่องมือตรวจสอบประโยคภาษาม้ง (Hmong)">
     <meta property="og:description" content="เพิ่ม ตรวจสอบ และยืนยันประโยคภาษาม้ง (ม้ง) พร้อมคำแปลภาษาไทย">
     <meta property="og:type" content="website">
-    <meta property="og:url" content="http://localhost:3000/check_sentences.html"> <meta property="og:image" content="http://localhost:3000/images/hmong-tool-screenshot.png"> <meta property="og:site_name" content="Hmong Language Tool">
+    <meta property="og:url" content="http://localhost:3000/check_sentences.html">
+    <meta property="og:image" content="http://localhost:3000/images/hmong-tool-screenshot.png">
+    <meta property="og:site_name" content="Hmong Language Tool">
 
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:site" content="@YourTwitterHandle"> <meta name="twitter:title" content="เครื่องมือตรวจสอบประโยคภาษาม้ง (Hmong)">
+    <meta name="twitter:site" content="@YourTwitterHandle">
+    <meta name="twitter:title" content="เครื่องมือตรวจสอบประโยคภาษาม้ง (Hmong)">
     <meta name="twitter:description" content="เพิ่ม ตรวจสอบ และยืนยันประโยคภาษาม้ง (ม้ง) พร้อมคำแปลภาษาไทย">
-    <meta name="twitter:image" content="http://localhost:3000/images/hmong-tool-screenshot.png"> <link rel="icon" href="/images/favicon.ico" type="image/x-icon">
-   
+    <meta name="twitter:image" content="http://localhost:3000/images/hmong-tool-screenshot.png">
+    <link rel="icon" href="/images/favicon.ico" type="image/x-icon">
+
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
     <style>
         :root {
@@ -282,6 +289,10 @@
         </nav>
 
         <h2>หน้าเช็คประโยคภาษาม้ง</h2>
+        <div>
+            <p class="counterSentences-verified"></p>
+            <p class="counterSentences"></p>
+        </div>
         <div id="sentenceList"></div>
     </div>
 
@@ -295,10 +306,12 @@
             if (url === '/api/sentences' && (!options || options.method === 'GET')) {
                 // Filter sentences to return only unverified ones
                 return { ok: true, json: () => Promise.resolve(sentences.filter(s => !s.verified)) };
-            } 
+            }
         }
         // --- End Mock API ---
 
+        const counterSentences = document.querySelector('.counterSentences');
+        const counterSentencesVerified = document.querySelector('.counterSentences-verified');
 
         // Fetch all sentences and display them
         // In check_sentences.html
@@ -309,6 +322,8 @@
                 const allSentences = await response.json();
                 // Filter on the client-side to only display unverified
                 const unverifiedSentences = allSentences.filter(s => !s.verified);
+                counterSentences.textContent = `จํานวนประโยคทั้งหมด: ${allSentences.length}`;
+                counterSentencesVerified.textContent = `จํานวนประโยคที่ได้รับการตรวจสอบ: ${allSentences.length - unverifiedSentences.length}`;
                 displaySentences(unverifiedSentences);
             } else {
                 console.error('Failed to fetch sentences:', response.statusText);
@@ -333,10 +348,10 @@
                 card.innerHTML = `
                     <p><strong>ภาษาม้ง:</strong> ${sentence.hmong}</p>
                     <p><strong>ภาษาไทย:</strong> ${sentence.thai}</p>
-                    <p><strong>สถานะ:</strong> <span class="status unverified-text">ยังไม่ได้ยื่นยัน</span></p>
+                    <p><strong>สถานะ:</strong> <span class="status unverified-text">ยังไม่ได้เช็คความถูกต้อง</span></p>
                     <div class="button-group">
                         <button onclick="toggleEditForm(${sentence.id})" class="default">แก้ไข</button>
-                        <button onclick="verifySentence(${sentence.id})" class="success">ยื่นยัน</button>
+                        <button onclick="verifySentence(${sentence.id})" class="success">ประโยคนี้ถูกต้อง</button>
                        
                     </div>
                     
@@ -395,9 +410,9 @@
             if (!confirm('Are you sure you want to verify this sentence?')) {
                 return;
             }
-            const response = await fetch(`/api/sentences/${id}/verify`, { 
-                method: 'PATCH' 
-                
+            const response = await fetch(`/api/sentences/${id}/verify`, {
+                method: 'PATCH'
+
             }); // Replace apiFetch with actual fetch
             if (response.ok) {
                 fetchSentences(); // Refresh the list after verification
